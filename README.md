@@ -40,7 +40,7 @@ By default, maps use free, keyless [OpenFreeMap](https://openfreemap.org/) tiles
 
 - **Neutral borders**: Pass `worldview="neutral"` on `<Map>` to use [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) with OSM's de facto borders instead. Note that CARTO's free tier is for [non-commercial use](https://carto.com/legal/bmap) only.
 - **Custom tiles**: Use the `styles` prop with any MapLibre-compatible style URL (MapTiler, Stadia Maps, self-hosted, etc).
-- **World datasets**: The bundled world-countries GeoJSON ships in two variants — `WORLD_GEOJSON` (neutral, `public/data/world.geojson`) and `WORLD_GEOJSON_IN` (India worldview, `public/data/world-in.geojson`, the default used by the blocks).
+- **World datasets**: The bundled world-countries GeoJSON ships in two variants — `WORLD_GEOJSON` (India worldview, `public/data/world-in.geojson`, the default used everywhere) and `WORLD_GEOJSON_NEUTRAL` (de facto OSM view, `public/data/world.geojson`).
 
 ## Contributing
 

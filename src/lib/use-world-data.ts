@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-export const WORLD_GEOJSON = "/data/world.geojson";
+// India worldview — the default world dataset.
+export const WORLD_GEOJSON = "/data/world-in.geojson";
 
-// India worldview variant — country shapes matching <Map worldview="IN">.
-export const WORLD_GEOJSON_IN = "/data/world-in.geojson";
+// Neutral (de facto OSM) variant.
+export const WORLD_GEOJSON_NEUTRAL = "/data/world.geojson";
 
 export interface WorldFeatureProperties {
   NAME_LONG: string;
@@ -16,7 +17,7 @@ export type WorldData = GeoJSON.FeatureCollection<
   WorldFeatureProperties
 >;
 
-export function useWorldData(url: string = WORLD_GEOJSON_IN): WorldData | null {
+export function useWorldData(url: string = WORLD_GEOJSON): WorldData | null {
   const [data, setData] = useState<WorldData | null>(null);
 
   useEffect(() => {
