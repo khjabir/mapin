@@ -28,7 +28,7 @@ export const statusMeta: Record<EdgeStatus, { dot: string; text: string }> = {
 
 /** Country borders served from a public CDN — swap in your own GeoJSON. */
 export const WORLD_GEOJSON =
-  "/data/world.geojson";
+  "/data/world-in.geojson";
 
 export const mapView = {
   center: [5, 28] as [number, number],

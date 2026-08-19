@@ -144,6 +144,11 @@
           "path": "public/data/world.geojson",
           "type": "registry:file",
           "target": "~/public/data/world.geojson"
+        },
+        {
+          "path": "public/data/world-in.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world-in.geojson"
         }
       ],
       "categories": [
@@ -185,6 +190,11 @@
           "path": "public/data/world.geojson",
           "type": "registry:file",
           "target": "~/public/data/world.geojson"
+        },
+        {
+          "path": "public/data/world-in.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world-in.geojson"
         }
       ],
       "categories": [
@@ -223,6 +233,11 @@
           "path": "public/data/world.geojson",
           "type": "registry:file",
           "target": "~/public/data/world.geojson"
+        },
+        {
+          "path": "public/data/world-in.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world-in.geojson"
         }
       ],
       "categories": [
@@ -301,6 +316,11 @@
           "path": "public/data/world.geojson",
           "type": "registry:file",
           "target": "~/public/data/world.geojson"
+        },
+        {
+          "path": "public/data/world-in.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world-in.geojson"
         }
       ],
       "categories": [

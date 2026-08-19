@@ -22,7 +22,7 @@ const MAP_HEIGHT = "38rem";
 
 // Country borders from a public CDN, or swap in your own GeoJSON.
 const WORLD_GEOJSON =
-  "/data/world.geojson";
+  "/data/world-in.geojson";
 
 export default function Page() {
   return (
