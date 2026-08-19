@@ -28,10 +28,32 @@ if (typeof window !== "undefined" && !MapLibreGL.getWorkerUrl()) {
   );
 }
 
-const defaultStyles = {
+// Free, keyless basemap styles served from this app's `public/styles/`
+// folder, using OpenFreeMap tiles (OpenMapTiles schema). Boundary layers are
+// filtered via the `disputed` / `claimed_by` attributes to render India's
+// official boundaries (Jammu & Kashmir, Ladakh and Aksai Chin as part of
+// India). This is the project-wide default.
+const indiaStyles = {
+  light: "/styles/india-light.json",
+  dark: "/styles/india-dark.json",
+};
+
+// Neutral (de facto / OSM) worldview, served by CARTO's free basemaps.
+// Note: CARTO's free tier is for non-commercial use only.
+const cartoStyles = {
   dark: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
   light: "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json",
 };
+
+const worldviewStyles = {
+  IN: indiaStyles,
+  neutral: cartoStyles,
+} as const;
+
+type Worldview = keyof typeof worldviewStyles;
+
+// India's official-boundary rendering is the default worldview.
+const defaultStyles = indiaStyles;
 
 // A tile-less, dependency-free style with a transparent background. Use it for
 // data visualizations (choropleths, world arcs, dot maps) where you draw your
@@ -196,6 +218,14 @@ type MapProps = {
    * Ignored when an explicit `styles` prop is provided.
    */
   blank?: boolean;
+  /**
+   * Which country-borders worldview to render. Defaults to `"IN"` — India's
+   * official boundaries on free, keyless OpenFreeMap tiles (requires the
+   * style files in `public/styles/`). Pass `"neutral"` for the de facto OSM
+   * borders on CARTO basemaps. Ignored when an explicit `styles` prop is
+   * provided.
+   */
+  worldview?: Worldview;
   /** Map projection type. Use `{ type: "globe" }` for 3D globe view. */
   projection?: MapLibreGL.ProjectionSpecification;
   /**
@@ -241,6 +271,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     className,
     theme: themeProp,
     styles,
+    worldview,
     blank = false,
     projection,
     viewport,
@@ -268,19 +299,23 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
   const stableStyles = useStableValue(styles);
 
   const mapStyles = useMemo(() => {
-    // Explicit styles win. Otherwise `blank` opts into the transparent
-    // tile-less basemap; with neither, fall back to the Carto defaults.
+    // Explicit styles win. Then `worldview` selects a boundary rendering;
+    // `blank` opts into the transparent tile-less basemap; with none of
+    // these, fall back to the default (India worldview on OpenFreeMap).
     if (stableStyles) {
       return {
         dark: stableStyles.dark ?? defaultStyles.dark,
         light: stableStyles.light ?? defaultStyles.light,
       };
     }
+    if (worldview && worldviewStyles[worldview]) {
+      return worldviewStyles[worldview];
+    }
     if (blank) {
       return { dark: blankMapStyle, light: blankMapStyle };
     }
     return defaultStyles;
-  }, [stableStyles, blank]);
+  }, [stableStyles, worldview, blank]);
 
   // Expose the map instance to the parent component
   useImperativeHandle(ref, () => mapInstance as MapLibreGL.Map, [mapInstance]);

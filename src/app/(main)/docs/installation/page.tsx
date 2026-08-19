@@ -77,8 +77,14 @@ export default function InstallationPage() {
           </Map>
         </Card>
         <DocsNote>
-          <strong>Note:</strong> The map uses free CARTO basemap tiles by
-          default. Tiles automatically switch between light and dark themes.
+          <strong>Note:</strong> The map uses free, keyless{" "}
+          <DocsLink href="https://openfreemap.org" external>
+            OpenFreeMap
+          </DocsLink>{" "}
+          tiles by default, styled to render India&apos;s official boundaries.
+          Tiles automatically switch between light and dark themes. Pass{" "}
+          <DocsCode>worldview=&quot;neutral&quot;</DocsCode> for de facto OSM
+          borders on CARTO tiles.
         </DocsNote>
       </DocsSection>
 

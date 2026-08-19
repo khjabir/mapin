@@ -18,6 +18,21 @@
           "path": "src/registry/map.tsx",
           "type": "registry:ui",
           "target": "components/ui/map.tsx"
+        },
+        {
+          "path": "public/styles/india-light.json",
+          "type": "registry:file",
+          "target": "~/public/styles/india-light.json"
+        },
+        {
+          "path": "public/styles/india-dark.json",
+          "type": "registry:file",
+          "target": "~/public/styles/india-dark.json"
+        },
+        {
+          "path": "public/styles/india-boundary.json",
+          "type": "registry:file",
+          "target": "~/public/styles/india-boundary.json"
         }
       ],
       "css": {
@@ -124,6 +139,11 @@
           "path": "src/registry/blocks/analytics-map/components/breakdown-card.tsx",
           "type": "registry:component",
           "target": "app/analytics/components/breakdown-card.tsx"
+        },
+        {
+          "path": "public/data/world.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world.geojson"
         }
       ],
       "categories": [
@@ -160,6 +180,11 @@
           "path": "src/lib/use-world-data.ts",
           "type": "registry:lib",
           "target": "@lib/use-world-data.ts"
+        },
+        {
+          "path": "public/data/world.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world.geojson"
         }
       ],
       "categories": [
@@ -193,6 +218,11 @@
           "path": "src/registry/blocks/analytics-card/data.ts",
           "type": "registry:component",
           "target": "app/analytics-card/data.ts"
+        },
+        {
+          "path": "public/data/world.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world.geojson"
         }
       ],
       "categories": [
@@ -266,6 +296,11 @@
           "path": "src/registry/blocks/uptime-monitor/components/status-sidebar.tsx",
           "type": "registry:component",
           "target": "app/uptime-monitor/components/status-sidebar.tsx"
+        },
+        {
+          "path": "public/data/world.geojson",
+          "type": "registry:file",
+          "target": "~/public/data/world.geojson"
         }
       ],
       "categories": [

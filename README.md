@@ -34,13 +34,13 @@
 - 🛤️ **Routes** — Draw routes and paths on your maps
 - 🎮 **Controls** — Zoom, compass, locate, and fullscreen controls
 
-## Basemap Terms of Service
+## Basemap & Borders
 
-This project uses [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) which are based on OpenStreetMap data.
+By default, maps use free, keyless [OpenFreeMap](https://openfreemap.org/) tiles (OpenStreetMap data) with bundled styles (`public/styles/`) that render **India's official boundaries** — Jammu & Kashmir, Ladakh and Aksai Chin shown as part of India. No API key, no signup, no usage limits.
 
-- **Commercial use**: Requires a CARTO Enterprise license. [Request a demo](https://carto.com/request-live-demo) for pricing details.
-- **Non-commercial use**: Free for CARTO grantees under their [basemap terms](https://carto.com/legal/bmap).
-- **Alternative**: You can switch to [OpenStreetMap](https://www.openstreetmap.org/) tiles or any other MapLibre-compatible tile provider (MapTiler, Stadia Maps, etc).
+- **Neutral borders**: Pass `worldview="neutral"` on `<Map>` to use [CARTO Basemaps](https://docs.carto.com/faqs/carto-basemaps) with OSM's de facto borders instead. Note that CARTO's free tier is for [non-commercial use](https://carto.com/legal/bmap) only.
+- **Custom tiles**: Use the `styles` prop with any MapLibre-compatible style URL (MapTiler, Stadia Maps, self-hosted, etc).
+- **Low zoom caveat**: Below zoom ~5 the tiles use Natural Earth data, so world-level views may still show de facto borders; the India worldview is authoritative from zoom 5 in.
 
 ## Contributing
 

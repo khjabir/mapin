@@ -15,7 +15,7 @@ import { totalVisitors, visitorGrowth, visitorLocations } from "./data";
 
 // Country borders from a public CDN, or swap in your own GeoJSON.
 const WORLD_GEOJSON =
-  "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@v5.1.2/geojson/ne_110m_admin_0_countries.geojson";
+  "/data/world.geojson";
 
 function bubbleSize(visitors: number) {
   return Math.round(10 + Math.sqrt(visitors) * 2.2);
